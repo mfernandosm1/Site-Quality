@@ -138,7 +138,7 @@ jobs:
                   return parts[1] in {'index.html', 'formas-de-pagamento.html'}
               # Pagina de apresentacao do Quality Club no site principal.
               # Nunca publicar dados de compatibilidade VIP nesta pasta.
-              if parts == ('quality-club', 'index.html'):
+              if parts in {('quality-club', 'index.html'), ('quality-club', 'treinamentos', 'index.html')}:
                   return True
               if parts[0] == 'blog':
                   return (len(parts) == 2 and parts[1] == 'index.html') or (len(parts) == 3 and parts[2] == 'index.html')
@@ -172,6 +172,7 @@ jobs:
               'content/products.json', 'content/catalog-public.json',
               'js/catalog-runtime.js', 'js/main.js', 'js/storefront-enhancements.js',
               'quality-club/index.html',
+              'quality-club/treinamentos/index.html',
           )
           for name in required:
               if not (output / name).is_file():
