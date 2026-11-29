@@ -81,3 +81,27 @@ body.qc-page{margin:0;background:#f6f7f9;color:#171c27;font-family:Arial,Helveti
 .qc-page .qc-faq p{margin:0;font-size:13px;line-height:1.6;color:#566273}
 .qc-page .qc-faq a{color:#b5000d;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:720px){.qc-page .qc-seo-content{padding:22px 20px}.qc-page .qc-faq{grid-template-columns:1fr;gap:17px}}
+
+/* Quality Club: catálogo de treinamentos sob consulta. */
+.qc-page .qc-cert{font-size:12px;color:#a31522;line-height:1.45}
+.qc-page .qc-training-intro{margin-top:18px;color:#4b5563;font-size:14px;line-height:1.6}
+.qc-page .qc-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.qc-page .qc-course{border:1px solid #e5e7eb;border-radius:14px;background:#fff;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.qc-page .qc-course h3{font-size:18px;line-height:1.35}
+.qc-page .qc-course p,.qc-page .qc-course li{font-size:14px;line-height:1.6;color:#505b6b}
+.qc-page .qc-course p{margin:0}
+.qc-page .qc-course ul{margin:8px 0 4px;padding-left:20px}
+.qc-page .qc-course details summary{cursor:pointer;font-weight:700;font-size:13px;color:#a31522}
+.qc-page .qc-course .qc-button{align-self:flex-start;text-decoration:none;margin-top:auto}
+.qc-page .qc-course .qc-pill{align-self:flex-start}
+.qc-page .qc-training-note{border:1px solid #e5e7eb;background:#fff;padding:18px 20px;border-radius:12px;font-size:14px;color:#505b6b;line-height:1.65;margin:24px 0}
+.qc-page .qc-training-note strong{color:#171c27}
+@media(max-width:650px){.qc-page .qc-course-grid{grid-template-columns:1fr}.qc-page .qc-course{padding:17px}}
+
+/* Ajuste local e responsivo — 20261129 */
+.qc-page .qc-product-info{flex:1}
+.qc-page .qc-product-info .qc-button{margin-top:auto}
+.qc-page .qc-main .qc-product-link,.qc-page .qc-main .qc-button{text-decoration:none}
+.qc-page .qc-main .qc-button{color:#fff}
+.qc-page .qc-main .qc-course details[open] summary{margin-bottom:6px}
+@media(max-width:560px){.qc-page .qc-product{max-width:none}.qc-page .qc-intro h1{font-size:32px}}

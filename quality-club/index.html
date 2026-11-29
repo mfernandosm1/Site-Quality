@@ -1,15 +1,17 @@
 <!DOCTYPE html><html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quality Club | Películas 3D Adaptáveis para Técnicos</title>
-<meta name="description" content="Quality Club para lojas de celulares e assistências técnicas. Consulte películas 3D adaptáveis, encontre modelos compatíveis e conheça a ferramenta VIP.">
+<title>Quality Club | Ferramentas e Treinamentos</title>
+<meta name="description" content="Consulte compatibilidades de películas e capas, conheça ferramentas online e descubra cursos e treinamentos em manutenção de celulares no Quality Club.">
 <link rel="canonical" href="https://www.qualitycel.com.br/quality-club/">
-<meta property="og:type" content="website"><meta property="og:title" content="Quality Club | Tabela VIP de Películas 3D">
+<meta property="og:type" content="website"><meta property="og:title" content="Quality Club | Ferramentas e Treinamentos">
 <meta property="og:image" content="https://www.qualitycel.com.br/images/quality-club/pelicula-3d-original.png">
 <meta property="og:url" content="https://www.qualitycel.com.br/quality-club/">
 <link rel="stylesheet" href="/css/style.css?v=20261011-cards-unified2">
-<link rel="stylesheet" href="/css/quality-club.css?v=20261122-7">
 <!-- Estilo de segurança para prévia local caso a rota /css não esteja disponível -->
-<style id="quality-club-fallback-style">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:description" content="Consulte compatibilidades de películas e capas, conheça ferramentas online e descubra cursos e treinamentos em manutenção de celulares no Quality Club."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Quality Club | Ferramentas e Treinamentos"><meta name="twitter:description" content="Consulte compatibilidades de películas e capas, conheça ferramentas online e descubra cursos e treinamentos em manutenção de celulares no Quality Club."><meta name="twitter:image" content="https://www.qualitycel.com.br/images/quality-club/pelicula-3d-original.png"><script type="application/ld+json" id="quality-club-schema-jsonld">{"@context":"https://schema.org","@type":"CollectionPage","name":"Quality Club | Ferramentas e Treinamentos","description":"Consulte compatibilidades de películas e capas, conheça ferramentas online e descubra cursos e treinamentos em manutenção de celulares no Quality Club.","url":"https://www.qualitycel.com.br/quality-club/","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Quality Celulares","url":"https://www.qualitycel.com.br/"},"mainEntity":{"@type":"ItemList","numberOfItems":2,"itemListElement":[{"@type":"ListItem","position":1,"name":"Tabela VIP de Películas 3D Adaptáveis","url":"https://club.qualitycel.com.br/"},{"@type":"ListItem","position":2,"name":"Cursos e treinamentos","url":"https://www.qualitycel.com.br/quality-club/treinamentos/"}]}}</script><style id="quality-club-fallback-style">
 /* Quality Club catalogue — scoped to avoid changing the rest of the site */
 body.qc-page{margin:0;background:#f6f7f9;color:#171c27;font-family:Arial,Helvetica,sans-serif}
 .qc-page *{box-sizing:border-box}
@@ -38,38 +40,167 @@ body.qc-page{margin:0;background:#f6f7f9;color:#171c27;font-family:Arial,Helveti
 @media(max-width:560px){.qc-page .qc-main{padding:22px 15px 60px}.qc-page .qc-intro{padding:28px 23px}.qc-page .qc-grid{grid-template-columns:1fr}.qc-page .qc-photo{height:285px}.qc-page .qc-summary h2{font-size:20px}}
 
 
-/* Correção de proporção: a foto fica contida no card, sem cobrir textos. */
-body.qc-page .qc-product {min-width:0;max-width:310px;}
-body.qc-page .qc-product-link {display:flex;flex-direction:column;min-width:0;}
-body.qc-page .qc-photo {
-  display:block!important;
-  flex:0 0 230px!important;
-  width:100%!important;
-  height:230px!important;
-  min-height:230px!important;
-  max-height:230px!important;
-  padding:0!important;
+/* QUALITY_CLUB_CARD_PHOTO_FIX_20261122
+ * Imagem vertical preservada; nunca ultrapassa o espaço da foto.
+ * Escopo exclusivo do catálogo Quality Club.
+ */
+.qc-page .qc-product{min-width:0;max-width:100%}
+.qc-page .qc-product-link{min-width:0}
+.qc-page .qc-product .qc-photo{
+  position:relative!important;
+  height:228px!important;
+  min-height:228px!important;
+  max-height:228px!important;
   overflow:hidden!important;
+  padding:14px 18px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
   background:#f9fafb!important;
+  border-bottom:1px solid #edf0f3!important;
 }
-body.qc-page .qc-product-info {position:relative;z-index:1;background:#fff;min-width:0;}
-body.qc-page .qc-product-info h3, body.qc-page .qc-product-info p {position:relative;z-index:1;overflow-wrap:anywhere;}
-@media(max-width:560px){body.qc-page .qc-photo{height:240px!important;min-height:240px!important;max-height:240px!important;flex-basis:240px!important;}}
+.qc-page .qc-product .qc-photo > img{
+  display:block!important;
+  position:static!important;
+  width:auto!important;
+  height:198px!important;
+  max-width:100%!important;
+  max-height:198px!important;
+  min-width:0!important;
+  margin:0 auto!important;
+  padding:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  flex:0 1 auto!important;
+  transform:none!important;
+}
+.qc-page .qc-product .qc-product-info{
+  position:relative;
+  z-index:1;
+  min-width:0;
+  width:100%;
+  background:#fff;
+}
+@media(max-width:560px){
+  .qc-page .qc-product .qc-photo{height:220px!important;min-height:220px!important;max-height:220px!important}
+  .qc-page .qc-product .qc-photo > img{height:190px!important;max-height:190px!important}
+}
+
+/* Quality Club: conteúdo contextual para busca orgânica. */
+.qc-page .qc-seo-content{margin:42px 0 12px;padding:27px 30px;border:1px solid #e5e7eb;border-radius:16px;background:#fff}
+.qc-page .qc-seo-content h2{margin:0 0 9px;font-size:21px;color:#171c27}
+.qc-page .qc-seo-content>p{margin:0 0 22px;font-size:14px;line-height:1.75;color:#505b6b}
+.qc-page .qc-faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.qc-page .qc-faq h3{margin:0 0 6px;font-size:14px;color:#171c27}
+.qc-page .qc-faq p{margin:0;font-size:13px;line-height:1.6;color:#566273}
+.qc-page .qc-faq a{color:#b5000d;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:720px){.qc-page .qc-seo-content{padding:22px 20px}.qc-page .qc-faq{grid-template-columns:1fr;gap:17px}}
+
+/* Quality Club: catálogo de treinamentos sob consulta. */
+.qc-page .qc-cert{font-size:12px;color:#a31522;line-height:1.45}
+.qc-page .qc-training-intro{margin-top:18px;color:#4b5563;font-size:14px;line-height:1.6}
+.qc-page .qc-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.qc-page .qc-course{border:1px solid #e5e7eb;border-radius:14px;background:#fff;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.qc-page .qc-course h3{font-size:18px;line-height:1.35}
+.qc-page .qc-course p,.qc-page .qc-course li{font-size:14px;line-height:1.6;color:#505b6b}
+.qc-page .qc-course p{margin:0}
+.qc-page .qc-course ul{margin:8px 0 4px;padding-left:20px}
+.qc-page .qc-course details summary{cursor:pointer;font-weight:700;font-size:13px;color:#a31522}
+.qc-page .qc-course .qc-button{align-self:flex-start;text-decoration:none;margin-top:auto}
+.qc-page .qc-course .qc-pill{align-self:flex-start}
+.qc-page .qc-training-note{border:1px solid #e5e7eb;background:#fff;padding:18px 20px;border-radius:12px;font-size:14px;color:#505b6b;line-height:1.65;margin:24px 0}
+.qc-page .qc-training-note strong{color:#171c27}
+@media(max-width:650px){.qc-page .qc-course-grid{grid-template-columns:1fr}.qc-page .qc-course{padding:17px}}
+
+/* Ajuste local e responsivo — 20261129 */
+.qc-page .qc-product-info{flex:1}
+.qc-page .qc-product-info .qc-button{margin-top:auto}
+.qc-page .qc-main .qc-product-link,.qc-page .qc-main .qc-button{text-decoration:none}
+.qc-page .qc-main .qc-button{color:#fff}
+.qc-page .qc-main .qc-course details[open] summary{margin-bottom:6px}
+@media(max-width:560px){.qc-page .qc-product{max-width:none}.qc-page .qc-intro h1{font-size:32px}}
+
+
+/* Navegação interna: não depende de novas rotas do servidor. */
+.qc-page #treinamentos {display:none;scroll-margin-top:20px}
+.qc-page #treinamentos:target {display:block}
+.qc-page #treinamentos:target ~ #solucoes {display:none}
+.qc-page #solucoes {scroll-margin-top:20px}
+.qc-page .qc-back {display:inline-flex;color:#a31522;text-decoration:none;font-size:14px;font-weight:700;margin:0 0 18px}
+.qc-page .qc-back:hover {text-decoration:underline}
+.qc-page .qc-main a:focus-visible {outline:2px solid #bd111d;outline-offset:4px}
+
+/* Treinamentos — quatro níveis cumulativos */
+.qc-page .qc-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:24px 18px;background:#19191e;color:#fff;border-radius:15px;margin:16px 0 24px;text-align:center}
+.qc-page .qc-benefit{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.qc-page .qc-benefit svg{width:30px;height:30px;color:#d1d5db;flex-shrink:0}
+.qc-page .qc-benefit h3{font-size:16px;color:#fff;line-height:1.35;margin:0}
+.qc-page .qc-benefit p{font-size:13px;line-height:1.5;color:#e5e7eb;margin:0;max-width:230px}
+.qc-page .qc-plan-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:14px}
+.qc-page .qc-plan-grid .qc-course{gap:12px;padding:17px;min-width:0}
+.qc-page .qc-plan-grid .qc-course h3{font-size:22px}
+.qc-page .qc-plan-content{flex:1;border-top:1px solid #edf0f3;padding-top:12px}
+.qc-page .qc-plan-content h4{font-size:13px;color:#a31522;margin:0 0 8px;line-height:1.5}
+.qc-page .qc-plan-content ul{margin:0;padding-left:18px}
+.qc-page .qc-plan-content li{margin:0 0 5px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.qc-page .qc-plan-grid .qc-course .qc-button{margin-top:0;width:100%;text-align:center;padding:10px 9px;line-height:1.35}
+@media(max-width:1000px){.qc-page .qc-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.qc-page .qc-plan-grid{grid-template-columns:1fr}.qc-page .qc-benefits{grid-template-columns:1fr;gap:20px;padding:22px 18px}.qc-page .qc-plan-grid .qc-course .qc-button{width:auto}}
+
+/* Quality Club — vitrine comercial de treinamentos, escopo exclusivo */
+.qc-page #treinamentos .qc-intro{position:relative;padding:36px 38px 32px;overflow:hidden;background:radial-gradient(ellipse at 100% 10%,#63121d 0%,transparent 62%),linear-gradient(120deg,#16171b,#241b21)}
+.qc-page #treinamentos .qc-intro h1{max-width:830px;font-size:clamp(30px,4vw,46px);margin:0 0 12px;letter-spacing:-.035em;line-height:1.08}
+.qc-page #treinamentos .qc-intro p{font-size:16px;line-height:1.5;max-width:720px;color:#f2e9e9}
+.qc-page #treinamentos .qc-trust{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:23px;padding-top:17px;border-top:1px solid #ffffff26}
+.qc-page #treinamentos .qc-trust span{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff}
+.qc-page #treinamentos .qc-trust svg{width:19px;height:19px;flex-shrink:0;color:#ffbbc2}
+.qc-page #treinamentos .qc-benefits{background:#fff;border:1px solid #e4e6eb;color:#19191e;margin:14px 0 30px;padding:20px 14px;gap:12px;box-shadow:none}
+.qc-page #treinamentos .qc-benefit{gap:8px}
+.qc-page #treinamentos .qc-benefit svg{width:25px;height:25px;color:#ba1421}
+.qc-page #treinamentos .qc-benefit h3{font-size:14px;color:#20222a}
+.qc-page #treinamentos .qc-summary{margin:0 0 16px}
+.qc-page #treinamentos .qc-summary h2{font-size:24px;letter-spacing:-.02em}
+.qc-page #treinamentos .qc-plan-grid{gap:14px;align-items:stretch}
+.qc-page #treinamentos .qc-course{padding:20px 17px 17px;gap:10px;border-radius:15px;box-shadow:0 4px 16px #171b2508;border-top:3px solid #c9cbd1}
+.qc-page #treinamentos .qc-course:nth-child(2){border-top-color:#d95b64}
+.qc-page #treinamentos .qc-course:nth-child(3){border-top-color:#bd111d}
+.qc-page #treinamentos .qc-course:nth-child(4){border-top-color:#25232b}
+.qc-page #treinamentos .qc-level{font-size:11px;font-weight:800;letter-spacing:.10em;text-transform:uppercase;color:#666a75}
+.qc-page #treinamentos .qc-course h3{font-size:23px;letter-spacing:-.02em;color:#191b22;margin:0}
+.qc-page #treinamentos .qc-plan-promise{font-size:14px;font-weight:700;color:#30333e;line-height:1.4;margin:0}
+.qc-page #treinamentos .qc-plan-includes{font-size:12px;color:#a31522;font-weight:700;margin:0;line-height:1.5;min-height:36px;display:flex;align-items:center}
+.qc-page #treinamentos .qc-plan-topics{font-size:13px;line-height:1.5;color:#555b67;margin:0 0 4px;min-height:39px}
+.qc-page #treinamentos .qc-plan-details{border-top:1px solid #edf0f3;padding:12px 0 0;margin:0 0 7px;flex:1}
+.qc-page #treinamentos .qc-plan-details summary{color:#343946;font-size:13px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.qc-page #treinamentos summary::-webkit-details-marker{display:none}
+.qc-page #treinamentos .qc-plan-details summary::after,.qc-page #treinamentos .qc-conditions summary::after{content:'+';font-size:18px;line-height:1;color:#a31522;font-weight:700}
+.qc-page #treinamentos details[open] summary::after{content:'−'}
+.qc-page #treinamentos .qc-plan-details ul{padding-left:18px;margin:12px 0 4px}
+.qc-page #treinamentos .qc-plan-details li{font-size:13px;line-height:1.55;margin-bottom:6px}
+.qc-page #treinamentos .qc-course .qc-button{width:100%;font-size:13px;min-height:43px;margin-top:auto;text-decoration:none;transition:background .15s}
+.qc-page #treinamentos .qc-course .qc-button:hover{background:#9e1018}
+.qc-page #treinamentos .qc-conditions{margin:18px 0 0;color:#555b67;font-size:13px;line-height:1.6;padding:0 2px}
+.qc-page #treinamentos .qc-conditions summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-weight:700;color:#444854;padding:8px 0}
+.qc-page #treinamentos .qc-conditions p{margin:8px 0 0}
+.qc-page #treinamentos summary:focus-visible{outline:2px solid #bd111d;outline-offset:3px;border-radius:3px}
+@media(max-width:620px){.qc-page #treinamentos .qc-intro{padding:26px 22px}.qc-page #treinamentos .qc-intro h1{font-size:30px}.qc-page #treinamentos .qc-intro p{font-size:14px}.qc-page #treinamentos .qc-benefits{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 8px;gap:7px;margin-bottom:24px}.qc-page #treinamentos .qc-benefit h3{font-size:11px;line-height:1.3}.qc-page #treinamentos .qc-benefit svg{width:23px;height:23px}.qc-page #treinamentos .qc-plan-grid{grid-template-columns:1fr}.qc-page #treinamentos .qc-plan-includes,.qc-page #treinamentos .qc-plan-topics{min-height:0}.qc-page #treinamentos .qc-course{padding:18px}.qc-page #treinamentos .qc-trust{gap:10px 18px}.qc-page #treinamentos .qc-trust span{font-size:12px}}
 
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:description" content="Encontre películas 3D adaptáveis para diferentes celulares. Conheça o Quality Club, suas ferramentas e planos para profissionais."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Quality Club | Tabela VIP de Películas 3D"><meta name="twitter:description" content="Encontre películas 3D adaptáveis para diferentes celulares. Conheça o Quality Club, suas ferramentas e planos para profissionais."><meta name="twitter:image" content="https://www.qualitycel.com.br/images/quality-club/pelicula-3d-original.png"><script id="quality-club-schema-jsonld" type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Quality Club | Películas 3D Adaptáveis para Técnicos","description":"Quality Club para lojas de celulares e assistências técnicas. Consulte películas 3D adaptáveis, encontre modelos compatíveis e conheça a ferramenta VIP.","url":"https://www.qualitycel.com.br/quality-club/","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Quality Celulares","url":"https://www.qualitycel.com.br/"},"mainEntity":{"@type":"ItemList","numberOfItems":1,"itemListElement":[{"@type":"ListItem","position":1,"name":"Tabela VIP de Películas 3D Adaptáveis","url":"https://club.qualitycel.com.br/"}]}}</script></head><body class="qc-page qc-catalog">
+<meta property="og:site_name" content="Quality Celulares">
+<meta property="og:locale" content="pt_BR">
+<script>if(location.hash==="#treinamentos")location.replace("/quality-club/treinamentos/");</script>
+</head><body class="qc-page qc-catalog">
 <div id="header"></div>
 <main class="qc-main" id="conteudo">
+<div id="solucoes">
   <nav class="qc-breadcrumb" aria-label="Caminho"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Quality Club</span></nav>
   <section class="qc-intro" aria-labelledby="qc-title">
-    <span class="qc-kicker">Um espaço para quem trabalha com tecnologia</span>
+    <span class="qc-kicker">Tecnologia, conhecimento e oportunidades</span>
     <h1 id="qc-title">Quality Club</h1>
-    <p>Ferramentas para facilitar a rotina de quem trabalha com assistência técnica, celulares e acessórios. Consulte recursos, organize informações e encontre novas oportunidades de venda.</p>
+    <p>Ferramentas, dicas e treinamentos para facilitar seu dia a dia e ampliar suas oportunidades.</p>
   </section>
-  <div class="qc-summary"><h2>Ferramentas disponíveis</h2><small>1 ferramenta</small></div>
-  <section class="qc-grid" aria-label="Ferramentas do Quality Club">
+  <div class="qc-summary"><h2>Soluções disponíveis</h2><small>2 soluções</small></div>
+  <section class="qc-grid" aria-label="Soluções do Quality Club">
     <article class="qc-product">
       <a class="qc-product-link" href="https://club.qualitycel.com.br/" aria-label="Abrir Tabela VIP de Películas 3D Adaptáveis no Quality Club">
         <div class="qc-photo"><img src="/images/quality-club/pelicula-3d-original.png?v=20261123" width="120" height="208" alt="Celular com película de proteção 3D aplicada sobre a tela" loading="eager" decoding="async"></div>
@@ -79,7 +210,18 @@ body.qc-page .qc-product-info h3, body.qc-page .qc-product-info p {position:rela
         </div>
       </a>
     </article>
+
+    <article class="qc-product qc-training-product">
+      <a class="qc-product-link" href="/quality-club/treinamentos/">
+        <div class="qc-photo"><img src="/images/quality-club/treinamentos.svg" width="220" height="200" alt="Ilustração de celular, ferramentas e certificado" loading="lazy"></div>
+        <div class="qc-product-info"><span class="qc-pill">Cursos e treinamentos</span><h3>Treinamentos Técnicos e Profissionais</h3>
+          <p>Quatro níveis de treinamento em manutenção de celulares, com conteúdo progressivo.</p>
+          <span class="qc-button">Conhecer treinamentos</span>
+        </div>
+      </a>
+    </article>
   </section>
+</div>
 </main>
 <div id="footer"></div>
 <script src="/js/main.js?v=20261010-navfix1"></script>

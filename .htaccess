@@ -6,6 +6,11 @@
 
   # Antigo endereco publico: redirecionamento permanente para URL amigavel.
   RewriteRule ^quality-club\.html$ /quality-club/ [R=301,L,NC,NE]
+  RewriteRule ^quality-club-treinamentos\.html$ /quality-club/treinamentos/ [R=301,L,NC,NE]
+  RewriteCond %{THE_REQUEST} \s/+quality-club/index\.html[?\s] [NC]
+  RewriteRule ^quality-club/index\.html$ /quality-club/ [R=301,L,NC,NE]
+  RewriteCond %{THE_REQUEST} \s/+quality-club/treinamentos/index\.html[?\s] [NC]
+  RewriteRule ^quality-club/treinamentos/index\.html$ /quality-club/treinamentos/ [R=301,L,NC,NE]
 
   # Conteúdo operacional/interno nunca deve ser servido pelo site público.
   RewriteRule ^backups(?:/|$) - [R=404,L,NC]
