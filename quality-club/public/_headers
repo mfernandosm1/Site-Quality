@@ -1,0 +1,41 @@
+# Cloudflare Pages: headers for public Club pages (preserve login/checkout integrations).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/conta.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/homologacao.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/conta
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+/homologacao
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+/quality-club-busca.js
+  Cache-Control: no-cache
+/quality-club-protecao.js
+  Cache-Control: no-cache
+/quality-club-identidade.js
+  Cache-Control: no-cache
+/ordens-de-servico
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+/ordens-de-servico.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+/quality-club-os.js
+  Cache-Control: no-cache
+/quality-club-os.css
+  Cache-Control: no-cache
