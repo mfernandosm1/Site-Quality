@@ -1361,7 +1361,10 @@
           if (selected.ram && c.ram && c.ram !== selected.ram) return false;
           if (selected.condition && c.condition && c.condition !== selected.condition) return false;
           return true;
-        }) || combos.find(c => c[keyMap[type]] === clickedValue);
+        }) || (String(product.id) === '1780622740979'
+          ? combos.find(c => c[keyMap[type]] === clickedValue && c.color === selected.color)
+            || combos.find(c => c[keyMap[type]] === clickedValue)
+          : combos.find(c => c[keyMap[type]] === clickedValue));
         if (!combo) return false;
         activateVariationButton('colors', combo.color);
         activateVariationButton('storage', combo.storage);
