@@ -1,13 +1,21 @@
 (function(){
-  // Consentimento explícito compartilhado apenas entre os subdomínios da Quality.
+  // Preferência exclusiva da loja; não reutiliza o aceite do Club para o Clarity.
+  if(window.__qualitySiteAnalyticsV15) return;
+  window.__qualitySiteAnalyticsV15 = true;
+  var SITE_CONSENT_KEY='quality_site_analytics_consent_v2';
+  var clarityStarted=false;
   function qaChoice(){
-    var hit=document.cookie.match(/(?:^|;\s*)quality_analytics_consent=(yes|no)(?:;|$)/);
+    var hit=document.cookie.match(/(?:^|;\s*)quality_site_analytics_consent_v2=(yes|no)(?:;|$)/);
     if(hit)return hit[1];
-    try{return localStorage.getItem('quality_analytics_consent')||'';}catch(e){return '';}
+    try{var value=localStorage.getItem(SITE_CONSENT_KEY);if(value==='yes'||value==='no')return value;}catch(e){}
+    // Honrar recusas anteriores; aceite antigo não autoriza automaticamente outro fornecedor.
+    var old=document.cookie.match(/(?:^|;\s*)quality_analytics_consent=(yes|no)(?:;|$)/);
+    if(old)return old[1]==='no'?'no':'';
+    try{return localStorage.getItem('quality_analytics_consent')==='no'?'no':'';}catch(e){return '';}
   }
   function qaSave(choice){
     try{
-      localStorage.setItem('quality_analytics_consent',choice);
+      localStorage.setItem(SITE_CONSENT_KEY,choice);
       // Revogação: apaga os identificadores analíticos antigos, não os dados
       // comerciais do cliente (carrinho/favoritos/autenticação).
       if(choice!=='yes'){
@@ -19,28 +27,28 @@
       }
     }catch(e){}
     var domain=/(^|\.)qualitycel\.com\.br$/.test(location.hostname)?'; Domain=.qualitycel.com.br':'';
-    document.cookie='quality_analytics_consent='+choice+'; Path=/; Max-Age=15552000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')+domain;
+    document.cookie=SITE_CONSENT_KEY+'='+choice+'; Path=/; Max-Age=15552000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')+domain;
   }
   function qaChoices(){
     if(document.getElementById('qa-consent-prompt'))return;
     if(!document.getElementById('quality-cookie-banner-styles')){
       var style=document.createElement('style');style.id='quality-cookie-banner-styles';
-      style.textContent="#qa-consent-prompt{position:fixed;z-index:2147483000;right:0;bottom:0;left:0;box-sizing:border-box;padding:14px 22px calc(14px + env(safe-area-inset-bottom, 0px));background:#fff;color:#303030;border-top:1px solid #e4e4e4;box-shadow:0 -3px 18px rgba(0,0,0,.12);font:14px/1.5 Arial,system-ui,sans-serif;text-align:left}\n#qa-consent-prompt,#qa-consent-prompt *{box-sizing:border-box}\n#qa-consent-prompt .qcookie-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}\n#qa-consent-prompt .qcookie-copy{margin:0;min-width:0;flex:1 1 auto;color:#3b3b3b;font:inherit}\n#qa-consent-prompt .qcookie-copy a{color:#ba0000;text-decoration:underline;text-underline-offset:2px;font-weight:600}\n#qa-consent-prompt .qcookie-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto}\n#qa-consent-prompt .qcookie-actions button{appearance:none;min-width:106px;min-height:40px;padding:8px 16px;border:1px solid #c50000;border-radius:6px;background:#c50000;color:#fff;cursor:pointer;font:600 13px/1.3 Arial,system-ui,sans-serif;box-shadow:none;white-space:nowrap}\n#qa-consent-prompt .qcookie-actions button[data-choice=\"no\"]{background:#fff;color:#4a4a4a;border-color:#bfc0c4}\n#qa-consent-prompt .qcookie-actions button:hover{filter:brightness(.96)}\n#qa-consent-prompt .qcookie-actions button:focus-visible,#qa-consent-prompt .qcookie-copy a:focus-visible{outline:3px solid #222;outline-offset:3px}\n@media(max-width:760px){#qa-consent-prompt{padding:12px 16px calc(12px + env(safe-area-inset-bottom, 0px));font-size:13px}#qa-consent-prompt .qcookie-inner{display:block}#qa-consent-prompt .qcookie-actions{justify-content:flex-end;margin-top:10px}#qa-consent-prompt .qcookie-actions button{flex:1 1 auto;min-width:0;max-width:200px}}";
+      style.textContent="#qa-consent-prompt{position:fixed;z-index:2147483000;right:0;bottom:0;left:0;box-sizing:border-box;padding:14px 22px calc(14px + env(safe-area-inset-bottom, 0px));background:#fff;color:#303030;border-top:1px solid #e4e4e4;box-shadow:0 -3px 18px rgba(0,0,0,.12);font:14px/1.5 Arial,system-ui,sans-serif;text-align:left}\n#qa-consent-prompt,#qa-consent-prompt *{box-sizing:border-box}\n#qa-consent-prompt .qcookie-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}\n#qa-consent-prompt .qcookie-copy{margin:0;min-width:0;flex:1 1 auto;color:#3b3b3b;font:inherit}\n#qa-consent-prompt .qcookie-copy a{color:#ba0000;text-decoration:underline;text-underline-offset:2px;font-weight:600}\n#qa-consent-prompt .qcookie-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto}\n#qa-consent-prompt .qcookie-actions button{appearance:none;min-width:130px;min-height:40px;padding:8px 16px;border:1px solid #c50000;border-radius:6px;background:#c50000;color:#fff;cursor:pointer;font:600 13px/1.3 Arial,system-ui,sans-serif;box-shadow:none;white-space:nowrap}\n#qa-consent-prompt .qcookie-actions button[data-choice=\"no\"]{background:#c50000;color:#fff;border-color:#c50000}\n#qa-consent-prompt .qcookie-actions button:hover{filter:brightness(.96)}\n#qa-consent-prompt .qcookie-actions button:focus-visible,#qa-consent-prompt .qcookie-copy a:focus-visible{outline:3px solid #222;outline-offset:3px}\n@media(max-width:760px){#qa-consent-prompt{padding:12px 16px calc(12px + env(safe-area-inset-bottom, 0px));font-size:13px}#qa-consent-prompt .qcookie-inner{display:block}#qa-consent-prompt .qcookie-actions{justify-content:flex-end;margin-top:10px}#qa-consent-prompt .qcookie-actions button{flex:1 1 auto;min-width:0;max-width:200px}}";
       document.head.appendChild(style);
     }
     var el=document.createElement('section');el.id='qa-consent-prompt';
     el.setAttribute('role','region');el.setAttribute('aria-label','Aviso sobre cookies');
     var inner=document.createElement('div');inner.className='qcookie-inner';
     var message=document.createElement('p');message.className='qcookie-copy';
-    message.appendChild(document.createTextNode('Usamos estatísticas básicas de acesso sem identificadores de visitantes. Se você aceitar, ativamos análise detalhada com cookies e Google Analytics. Saiba mais em nossa '));
+    message.appendChild(document.createTextNode('Utilizamos cookies para melhorar sua experiência e aperfeiçoar nossos serviços. Saiba mais em nossa '));
     var policy=document.createElement('a');policy.href="/privacidade-clientes.html";policy.textContent='Política de Privacidade';
     message.appendChild(policy);message.appendChild(document.createTextNode('.'));
     inner.appendChild(message);
     var actions=document.createElement('div');actions.className='qcookie-actions';
-    [['Aceitar','yes'],['Recusar','no']].forEach(function(choice){
+    [['Aceitar todos','yes'],['Somente essenciais','no']].forEach(function(choice){
       var button=document.createElement('button');button.type='button';button.textContent=choice[0];
       button.setAttribute('data-choice',choice[1]);
-      button.addEventListener('click',function(){qaSave(choice[1]);el.remove();location.reload();});
+      button.addEventListener('click',function(){qaSave(choice[1]);if(choice[1]==='no'&&clarityStarted&&typeof window.clarity==='function')window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});el.remove();location.reload();});
       actions.appendChild(button);
     });
     inner.appendChild(actions);el.appendChild(inner);document.body.appendChild(el);
@@ -89,9 +97,31 @@
       var s=document.createElement('script');s.async=true;s.dataset.qualityConsentedGa='1';s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(s);
     });
   }
-  if(qaChoice()==='yes')qaStartGa();
-  if(window.__qualitySiteAnalyticsV15) return;
-  window.__qualitySiteAnalyticsV15 = true;
+  // Clarity: somente loja pública, sem URLs contendo dados de pesquisa ou tokens.
+  function qaClarityPublic(){
+    if(location.protocol!=='https:'||!/^(?:www\.)?qualitycel\.com\.br$/i.test(location.hostname))return false;
+    if(location.search||location.hash)return false;
+    try{if(document.referrer){var ref=new URL(document.referrer);if(ref.origin===location.origin&&(ref.search||ref.hash||/\/(?:entrar|cadastro|completar-cadastro|minha-conta)(?:\.html|\/|$)/i.test(ref.pathname)))return false;}}catch(e){return false;}
+    var path=location.pathname.toLowerCase();
+    return /^(?:\/|\/index\.html|\/produto\.html|\/categoria\.html|\/comparar\.html|\/sobre\.html|\/formas-de-pagamento\.html|\/(?:smartphones|acessorios|eletronicos|assistencia-tecnica)(?:\/index\.html|\/)?|\/produto\/[a-z0-9-]+(?:\/index\.html|\/)?|\/blog(?:\/[a-z0-9-]+)?(?:\/index\.html|\/)?|\/quality-club(?:\/treinamentos)?(?:\/index\.html|\/)?|\/quality-club\.html)$/.test(path);
+  }
+  function qaStartClarity(){
+    if(qaChoice()!=='yes'||!qaClarityPublic()||clarityStarted||window.clarity||document.querySelector('script[data-quality-site-clarity]'))return;
+    // Máscara adicional no DOM, inclusive conteúdo inserido posteriormente.
+    var selector='form,input,textarea,select,[contenteditable],.quality-search-summary,.quality-search-suggestions,.quality-interest-panel,.quality-favorites-panel,.quality-account-menu,.quality-account-nav-link,.quality-account-mobile-link,[data-quality-notifications-open],[data-quality-mobile-notifications],[id*="question"],[class*="question"]';
+    function mask(root){
+      if(root.nodeType===1&&root.matches(selector))root.setAttribute('data-clarity-mask','true');
+      if(root.querySelectorAll)root.querySelectorAll(selector).forEach(function(el){el.setAttribute('data-clarity-mask','true');});
+    }
+    mask(document);
+    if(typeof MutationObserver==='function')new MutationObserver(function(records){records.forEach(function(record){record.addedNodes.forEach(mask);});}).observe(document.documentElement,{childList:true,subtree:true});
+    window.clarity=function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
+    // Não conceder consentimento publicitário; respeitar a preferência da loja.
+    window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
+    var script=document.createElement('script');script.async=true;script.dataset.qualitySiteClarity='1';script.src='https://www.clarity.ms/tag/zryju8dj2a';script.referrerPolicy='origin';
+    clarityStarted=true;document.head.appendChild(script);
+  }
+  if(qaChoice()==='yes'){qaStartGa();qaStartClarity();} 
 
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwZQ01q5u5lRqE3Hk-nMutkTWcLA8r7127sO3Dt132Ti8L0Ci7DWoOyby5v92T_WY34/exec';
   var KEY = 'quality-analytics-v1';
@@ -577,6 +607,9 @@
     if(granted && type==='search'&&data.term)safeSessionSet(SEARCH_MARKER_KEY,{term:data.term,at:Date.now()});
     postAppsScript(obj,type);
     postLocalhost(obj);
+    if(granted&&clarityStarted&&typeof window.clarity==='function'&&['product_view','category_view','search','search_no_result','favorite','favorite_remove','list_add','list_remove','whatsapp_click','share_click'].includes(type)){
+      window.clarity('event','site_'+type);
+    }
     if(granted && typeof window.gtag==='function'&&['site_signup_complete','whatsapp_click','search','product_view'].includes(type)){
       window.gtag('event',type==='site_signup_complete'?'sign_up':type,{page_location:location.origin+location.pathname,event_category:'quality_site'});
     }

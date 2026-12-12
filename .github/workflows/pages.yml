@@ -44,6 +44,7 @@ jobs:
               'index.html', '404.html', 'header.html', 'footer.html',
               'categoria.html', 'produto.html', 'quality-club.html', 'comparar.html',
               'sobre.html', 'seguranca.html', 'formas-de-pagamento.html',
+              'privacidade-clientes.html',
               'seja-nosso-fornecedor.html', 'trabalhe-conosco.html',
               'maintenance.html', 'robots.txt', 'sitemap.xml',
               'favorite-menu.js', 'supplier-form-public.json',
@@ -171,6 +172,7 @@ jobs:
               'index.html', 'header.html', 'produto.html', 'categoria.html',
               'content/products.json', 'content/catalog-public.json',
               'js/catalog-runtime.js', 'js/main.js', 'js/storefront-enhancements.js',
+              'js/quality-analytics.js', 'privacidade-clientes.html',
               'quality-club/index.html',
               'quality-club/treinamentos/index.html',
           )
