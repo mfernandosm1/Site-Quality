@@ -40,7 +40,7 @@
     el.setAttribute('role','region');el.setAttribute('aria-label','Aviso sobre cookies');
     var inner=document.createElement('div');inner.className='qcookie-inner';
     var message=document.createElement('p');message.className='qcookie-copy';
-    message.appendChild(document.createTextNode('Utilizamos cookies para melhorar sua experiência e aperfeiçoar nossos serviços. Saiba mais em nossa '));
+    message.appendChild(document.createTextNode('Utilizamos cookies opcionais e tecnologias de análise, inclusive sem cookies, para melhorar sua experiência. Saiba mais em nossa '));
     var policy=document.createElement('a');policy.href="/privacidade-clientes.html";policy.textContent='Política de Privacidade';
     message.appendChild(policy);message.appendChild(document.createTextNode('.'));
     inner.appendChild(message);
@@ -83,10 +83,11 @@
       later.observe(document.body,{childList:true,subtree:true});
     }
     if(!qaChoice())qaChoices();
+    qaStartClarity();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',qaPrivacyFooter,{once:true});else qaPrivacyFooter();
   // A coleta básica não depende de consentimento; a identificação de visitantes,
-  // geolocalização por IP e serviços de terceiros dependem de aceite explícito.
+  // geolocalização por IP e GA4 dependem de aceite explícito; Clarity limitado antes da escolha.
   // GA4 carrega apenas depois do consentimento; o ID vem do SEO configurado.
   function qaStartGa(){
     fetch('/content/seo.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(cfg){
@@ -106,7 +107,7 @@
     return /^(?:\/|\/index\.html|\/produto\.html|\/categoria\.html|\/comparar\.html|\/sobre\.html|\/formas-de-pagamento\.html|\/(?:smartphones|acessorios|eletronicos|assistencia-tecnica)(?:\/index\.html|\/)?|\/produto\/[a-z0-9-]+(?:\/index\.html|\/)?|\/blog(?:\/[a-z0-9-]+)?(?:\/index\.html|\/)?|\/quality-club(?:\/treinamentos)?(?:\/index\.html|\/)?|\/quality-club\.html)$/.test(path);
   }
   function qaStartClarity(){
-    if(qaChoice()!=='yes'||!qaClarityPublic()||clarityStarted||window.clarity||document.querySelector('script[data-quality-site-clarity]'))return;
+    if(qaChoice()==='no'||!qaClarityPublic()||clarityStarted||window.clarity||document.querySelector('script[data-quality-site-clarity]'))return;
     // Máscara adicional no DOM, inclusive conteúdo inserido posteriormente.
     var selector='form,input,textarea,select,[contenteditable],.quality-search-summary,.quality-search-suggestions,.quality-interest-panel,.quality-favorites-panel,.quality-account-menu,.quality-account-nav-link,.quality-account-mobile-link,[data-quality-notifications-open],[data-quality-mobile-notifications],[id*="question"],[class*="question"]';
     function mask(root){
@@ -117,11 +118,11 @@
     if(typeof MutationObserver==='function')new MutationObserver(function(records){records.forEach(function(record){record.addedNodes.forEach(mask);});}).observe(document.documentElement,{childList:true,subtree:true});
     window.clarity=function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
     // Não conceder consentimento publicitário; respeitar a preferência da loja.
-    window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
+    window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:qaChoice()==='yes'?'granted':'denied'});
     var script=document.createElement('script');script.async=true;script.dataset.qualitySiteClarity='1';script.src='https://www.clarity.ms/tag/zryju8dj2a';script.referrerPolicy='origin';
     clarityStarted=true;document.head.appendChild(script);
   }
-  if(qaChoice()==='yes'){qaStartGa();qaStartClarity();} 
+  if(qaChoice()==='yes'){qaStartGa();} 
 
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwZQ01q5u5lRqE3Hk-nMutkTWcLA8r7127sO3Dt132Ti8L0Ci7DWoOyby5v92T_WY34/exec';
   var KEY = 'quality-analytics-v1';
